@@ -57,7 +57,7 @@ GlucoVision CGM Integration bridges the platform to **continuous glucose monitor
 
 ### Prerequisites
 
-- Python ≥ 3.11, InfluxDB, Redis, PostgreSQL, Docker & Docker Compose
+- Python ≥ 3.11, InfluxDB, Redis, MySQL, Docker & Docker Compose
 
 ### Setup (once scaffolded)
 
@@ -84,7 +84,7 @@ docker compose up --build
 | Task Queue | Celery + Redis |
 | Scheduler | Celery Beat |
 | Time-Series DB | InfluxDB |
-| Database | PostgreSQL (OAuth tokens, device registrations) |
+| Database | MySQL (OAuth tokens, device registrations) |
 | Containerisation | Docker |
 
 ---
@@ -103,7 +103,7 @@ docker compose up --build
 
 ## 🔐 Security Notes
 
-- OAuth tokens encrypted in PostgreSQL (AES-256)
+- OAuth tokens encrypted in MySQL (AES-256)
 - Glucose readings = PHI — InfluxDB encrypted at rest
 - Per-patient token isolation — one revocation doesn't affect others
 - Dexcom OAuth scopes limited to `offline_access egv` only
